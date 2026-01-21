@@ -1,0 +1,75 @@
+{% extends 'trainer/base.html' %}
+
+{% block title %}Результаты - Тренажёр по информатике{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card mt-5 mb-5">
+                <div class="card-body p-5 text-center">
+                    <div style="font-size: 100px; margin-bottom: 20px;">🏆</div>
+                    
+                    <h2 class="mb-4">Уровень завершен!</h2>
+                    
+                    <div class="row mb-5">
+                        <div class="col-md-6">
+                            <div class="p-4 bg-light rounded">
+                                <h5 class="text-muted mb-3">Название уровня</h5>
+                                <h3>{{ level.title }}</h3>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-4 bg-light rounded">
+                                <h5 class="text-muted mb-3">Полученные очки</h5>
+                                <h3 class="text-success">+{{ score }}</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-5">
+                        <h4 class="mb-3">Твое место в рейтинге</h4>
+                        <div class="alert alert-info">
+                            <h2>
+                                <span class="rank-badge {% if user_rank == 1 %}gold{% elif user_rank == 2 %}silver{% elif user_rank == 3 %}bronze{% endif %}">
+                                    {{ user_rank }}
+                                </span>
+                                место
+                            </h2>
+                        </div>
+                    </div>
+
+                    <div class="mb-5">
+                        <h5 class="mb-3">Топ-5 игроков</h5>
+                        <div class="list-group">
+                            {% for rank_user in rankings|slice:":5" %}
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <span class="rank-badge {% if forloop.counter == 1 %}gold{% elif forloop.counter == 2 %}silver{% elif forloop.counter == 3 %}bronze{% endif %}">
+                                            {{ forloop.counter }}
+                                        </span>
+                                        <strong>{{ rank_user.username }}</strong>
+                                    </div>
+                                    <span class="badge badge-primary">{{ rank_user.total_score }} очков</span>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-3 justify-content-center">
+                        <a href="{% url 'levels' %}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-graduation-cap"></i> К уровням
+                        </a>
+                        <a href="{% url 'rating' %}" class="btn btn-secondary btn-lg">
+                            <i class="fas fa-trophy"></i> Рейтинг
+                        </a>
+                        <a href="{% url 'home' %}" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-home"></i> Главная
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

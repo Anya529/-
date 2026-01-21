@@ -1,0 +1,51 @@
+{% extends 'trainer/base.html' %}
+
+{% block title %}Добро пожаловать - Тренажёр по информатике{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row align-items-center min-vh-100">
+        <div class="col-lg-6 text-white mb-5 mb-lg-0">
+            <h1 class="display-4 fw-bold mb-4">
+                <i class="fas fa-rocket"></i> Добро пожаловать в Тренажёр!
+            </h1>
+            <p class="lead mb-4">
+                Научись основам информатики, алгоритмике и системам счисления через интерактивные задания и игры.
+            </p>
+            <div class="mb-4">
+                <h5 class="mb-3">Что ты сможешь изучить:</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><i class="fas fa-check-circle"></i> Основы алгоритмов</li>
+                    <li class="mb-2"><i class="fas fa-check-circle"></i> Ветвления и циклы</li>
+                    <li class="mb-2"><i class="fas fa-check-circle"></i> Системы счисления (двоичная, восьмеричная, шестнадцатеричная)</li>
+                    <li class="mb-2"><i class="fas fa-check-circle"></i> Логические операции</li>
+                    <li class="mb-2"><i class="fas fa-check-circle"></i> Исполнители и блок-схемы</li>
+                </ul>
+            </div>
+            <div class="d-flex gap-3">
+                <a href="{% url 'register' %}" class="btn btn-light btn-lg">
+                    <i class="fas fa-user-plus"></i> Зарегистрироваться
+                </a>
+                <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg">
+                    <i class="fas fa-sign-in-alt"></i> Войти
+                </a>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="text-center">
+                <div style="font-size: 150px; animation: bounce 2s infinite;">
+                    🤖
+                </div>
+                <h3 class="text-white mt-4">Начни свой путь в мир информатики!</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-20px); }
+    }
+</style>
+{% endblock %}

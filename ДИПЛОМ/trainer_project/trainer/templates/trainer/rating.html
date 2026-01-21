@@ -1,0 +1,95 @@
+{% extends 'trainer/base.html' %}
+
+{% block title %}Рейтинг - Тренажёр по информатике{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-5">
+        <div class="col-12">
+            <h1 class="mb-4">
+                <i class="fas fa-trophy"></i> Глобальный рейтинг
+            </h1>
+            <p class="lead text-muted">Посмотри, где ты находишься среди других игроков!</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card">
+                <div class="card-body p-4">
+                    {% if user.is_authenticated %}
+                        <div class="alert alert-info mb-4">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>Твое место в рейтинге:</strong>
+                                    <h3 class="mb-0">
+                                        <span class="rank-badge {% if user_rank == 1 %}gold{% elif user_rank == 2 %}silver{% elif user_rank == 3 %}bronze{% endif %}">
+                                            {{ user_rank }}
+                                        </span>
+                                    </h3>
+                                </div>
+                                <div class="text-end">
+                                    <p class="mb-0 text-muted">Твои очки:</p>
+                                    <h3 class="text-primary">{{ user.profile.total_score }}</h3>
+                                </div>
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    <div class="list-group">
+                        {% for rank_user in rankings %}
+                            <div class="list-group-item {% if user.is_authenticated and rank_user.id == user.id %}bg-light border-primary border-2{% endif %}">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center flex-grow-1">
+                                        <span class="rank-badge {% if forloop.counter == 1 %}gold{% elif forloop.counter == 2 %}silver{% elif forloop.counter == 3 %}bronze{% endif %}">
+                                            {{ forloop.counter }}
+                                        </span>
+                                        <div>
+                                            <h6 class="mb-0">{{ rank_user.username }}</h6>
+                                            <small class="text-muted">{{ rank_user.email }}</small>
+                                        </div>
+                                    </div>
+                                    <div class="text-end">
+                                        <h5 class="mb-0">
+                                            <span class="badge badge-primary">{{ rank_user.total_score }} очков</span>
+                                        </h5>
+                                        {% if forloop.counter == 1 %}
+                                            <small class="text-warning">👑 Лидер</small>
+                                        {% elif forloop.counter == 2 %}
+                                            <small class="text-secondary">🥈 Второе место</small>
+                                        {% elif forloop.counter == 3 %}
+                                            <small class="text-danger">🥉 Третье место</small>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        {% empty %}
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle"></i> Рейтинг еще пуст. Будь первым!
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-star"></i> Как подняться в рейтинге?</h5>
+                    <ul>
+                        <li>Пройди все доступные уровни</li>
+                        <li>Решай задания правильно и получай максимум очков</li>
+                        <li>Каждое правильное решение приносит очки</li>
+                        <li>Твой общий счет определяет твое место в рейтинге</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-4 text-center">
+                <a href="{% url 'levels' %}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-graduation-cap"></i> К уровням
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

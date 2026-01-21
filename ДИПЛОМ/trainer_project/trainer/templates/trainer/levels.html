@@ -1,0 +1,92 @@
+{% extends 'trainer/base.html' %}
+
+{% block title %}Уровни - Тренажёр по информатике{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-5">
+        <div class="col-12">
+            <h1 class="mb-4">
+                <i class="fas fa-graduation-cap"></i> Все уровни
+            </h1>
+            <p class="lead text-muted">Выбери уровень и начни тренировку!</p>
+        </div>
+    </div>
+
+    <div class="row">
+        {% for level in levels %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card level-card h-100">
+                    <div class="card-body d-flex flex-column">
+                        <div class="level-icon">{{ level.icon }}</div>
+                        
+                        <h5 class="card-title">Уровень {{ level.order }}: {{ level.title }}</h5>
+                        <p class="card-text text-muted flex-grow-1">{{ level.description }}</p>
+                        
+                        <div class="mb-3">
+                            <div class="mb-2">
+                                <span class="badge badge-primary">
+                                    {% if level.difficulty == 1 %}
+                                        ⭐ Очень легко
+                                    {% elif level.difficulty == 2 %}
+                                        ⭐⭐ Легко
+                                    {% elif level.difficulty == 3 %}
+                                        ⭐⭐⭐ Средне
+                                    {% elif level.difficulty == 4 %}
+                                        ⭐⭐⭐⭐ Сложно
+                                    {% else %}
+                                        ⭐⭐⭐⭐⭐ Очень сложно
+                                    {% endif %}
+                                </span>
+                            </div>
+                            {% if level.id in completed_levels %}
+                                <div>
+                                    <span class="badge badge-success">
+                                        <i class="fas fa-check-circle"></i> Пройден
+                                    </span>
+                                </div>
+                            {% else %}
+                                <div>
+                                    <span class="badge bg-secondary">
+                                        <i class="fas fa-lock"></i> Не пройден
+                                    </span>
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <p class="text-muted mb-3">
+                            <i class="fas fa-tasks"></i> <strong>{{ level.tasks.count }}</strong> заданий
+                        </p>
+
+                        <a href="{% url 'level_detail' level.id %}" class="btn btn-primary w-100">
+                            <i class="fas fa-play"></i> Начать уровень
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i> Уровни еще не созданы. Вернитесь позже!
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-lightbulb"></i> Советы</h5>
+                    <ul>
+                        <li>Начни с первого уровня для лучшего понимания</li>
+                        <li>Используй подсказки, если задание сложное</li>
+                        <li>Каждое правильное решение приносит очки</li>
+                        <li>Попробуй пройти все уровни и займи место в рейтинге!</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,110 @@
+{% extends 'trainer/base.html' %}
+
+{% block title %}Главная - Тренажёр по информатике{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-5">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-body p-5">
+                    <h2 class="card-title mb-4">
+                        <i class="fas fa-wave-square"></i> Привет, {{ user.first_name|default:user.username }}! 👋
+                    </h2>
+                    <p class="lead mb-4">Добро пожаловать в тренажёр по информатике!</p>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-6 mb-3">
+                            <div class="p-3 bg-light rounded">
+                                <h5><i class="fas fa-star"></i> Твои очки</h5>
+                                <h3 class="text-primary">{{ profile.total_score }}</h3>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="p-3 bg-light rounded">
+                                <h5><i class="fas fa-level-up-alt"></i> Текущий уровень</h5>
+                                <h3 class="text-success">{{ profile.current_level }}</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="{% url 'levels' %}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-play"></i> Начать тренировки
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-body p-4">
+                    <h5 class="card-title mb-3">
+                        <i class="fas fa-info-circle"></i> Статистика
+                    </h5>
+                    <div class="mb-3">
+                        <p class="mb-1"><small>Всего пользователей</small></p>
+                        <h4>{{ total_users }}</h4>
+                    </div>
+                    <div class="mb-3">
+                        <p class="mb-1"><small>Доступных уровней</small></p>
+                        <h4>{{ levels|length }}</h4>
+                    </div>
+                    <div>
+                        <p class="mb-1"><small>Пройдено уровней</small></p>
+                        <h4>{{ completed_levels|length }}</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <h3 class="mb-4"><i class="fas fa-graduation-cap"></i> Доступные уровни</h3>
+        </div>
+    </div>
+
+    <div class="row">
+        {% for level in levels %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card level-card">
+                    <div class="card-body">
+                        <div class="level-icon">{{ level.icon }}</div>
+                        <h5 class="card-title">{{ level.title }}</h5>
+                        <p class="card-text text-muted">{{ level.description|truncatewords:15 }}</p>
+                        
+                        <div class="mb-3">
+                            <span class="badge badge-primary">
+                                {% if level.difficulty == 1 %}
+                                    Очень легко
+                                {% elif level.difficulty == 2 %}
+                                    Легко
+                                {% elif level.difficulty == 3 %}
+                                    Средне
+                                {% elif level.difficulty == 4 %}
+                                    Сложно
+                                {% else %}
+                                    Очень сложно
+                                {% endif %}
+                            </span>
+                            {% if level.id in completed_levels %}
+                                <span class="badge badge-success">
+                                    <i class="fas fa-check"></i> Пройден
+                                </span>
+                            {% endif %}
+                        </div>
+
+                        <p class="text-muted mb-3">
+                            <small><i class="fas fa-tasks"></i> {{ level.tasks.count }} заданий</small>
+                        </p>
+
+                        <a href="{% url 'level_detail' level.id %}" class="btn btn-primary btn-sm w-100">
+                            <i class="fas fa-play"></i> Начать
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
